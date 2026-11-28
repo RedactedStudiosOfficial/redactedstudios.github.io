@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REDACTED STUDIOS</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #101010;
+      color: #f2f2f0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 30px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #292929;
+    }
+
+    .brand {
+      letter-spacing: 4px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: #aaa;
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    main {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 8vw, 85px);
+      letter-spacing: 12px;
+      font-weight: 400;
+    }
+
+    .subtitle {
+      margin-top: 20px;
+      color: #999;
+      letter-spacing: 8px;
+      font-size: 12px;
+    }
+
+    .description {
+      margin-top: 35px;
+      color: #777;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">REDACTED STUDIOS</div>
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#work">WORK</a>
+      <a href="#about">ABOUT</a>
+    </nav>
+  </header>
+
+  <main>
+    <div>
+      <h1>REDACTED</h1>
+      <div class="subtitle">STUDIOS</div>
+      <p class="description">
+        CREATING EXPERIENCES BEYOND EXPECTATION.
+      </p>
+    </div>
+  </main>
+
+</body>
+</html>
