@@ -2,95 +2,712 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REDACTED STUDIOS</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDACTED STUDIOS</title>
+<meta name="description" content="REDACTED STUDIOS — Independent Roblox game development studio.">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-    body {
-      background: #101010;
-      color: #f2f2f0;
-      font-family: Arial, sans-serif;
-      min-height: 100vh;
-    }
+:root {
+  --bg: #101010;
+  --surface: #171717;
+  --surface-hover: #202020;
+  --text: #f2f2f0;
+  --muted: #929292;
+  --border: #292929;
+  --accent: #ffffff;
+}
 
-    header {
-      padding: 30px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #292929;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    .brand {
-      letter-spacing: 4px;
-      font-size: 15px;
-      font-weight: bold;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
 
-    nav a {
-      color: #aaa;
-      text-decoration: none;
-      margin-left: 30px;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+a {
+  text-decoration: none;
+  color: inherit;
+}
 
-    main {
-      min-height: 80vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 30px;
-    }
+button {
+  font: inherit;
+}
 
-    h1 {
-      font-size: clamp(38px, 8vw, 85px);
-      letter-spacing: 12px;
-      font-weight: 400;
-    }
+header {
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(16,16,16,.94);
+  backdrop-filter: blur(15px);
+  z-index: 100;
+}
 
-    .subtitle {
-      margin-top: 20px;
-      color: #999;
-      letter-spacing: 8px;
-      font-size: 12px;
-    }
+.brand {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
 
-    .description {
-      margin-top: 35px;
-      color: #777;
-      font-size: 14px;
-      letter-spacing: 1px;
-    }
-  </style>
+nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+nav a {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  transition: .2s;
+}
+
+nav a:hover, nav a.active {
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: none;
+  border: 0;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+section {
+  scroll-margin-top: 82px;
+}
+
+.hero {
+  min-height: 690px;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  background: radial-gradient(circle, #292929 0%, transparent 68%);
+  opacity: .45;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #999;
+  letter-spacing: 5px;
+  font-size: 10px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(42px, 9vw, 100px);
+  font-weight: 500;
+  letter-spacing: clamp(5px, 1.5vw, 15px);
+}
+
+.hero-subtitle {
+  margin-top: 18px;
+  letter-spacing: 9px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.hero-description {
+  max-width: 470px;
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 35px auto;
+  font-size: 14px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 25px;
+  border: 1px solid #eee;
+  color: #111;
+  background: #f2f2f0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: transparent;
+  color: white;
+}
+
+.button-outline {
+  background: transparent;
+  color: white;
+  border-color: var(--border);
+}
+
+.button-outline:hover {
+  background: white;
+  color: black;
+}
+
+.section {
+  padding: 110px 8%;
+}
+
+.section-label {
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px, 5vw, 55px);
+  font-weight: 500;
+  letter-spacing: -2px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.9;
+  font-size: 14px;
+  margin-top: 20px;
+}
+
+.about {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #131313;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  margin-top: 55px;
+}
+
+.about-block h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  margin-bottom: 15px;
+}
+
+.about-block p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.service {
+  padding: 28px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: .25s;
+}
+
+.service:hover {
+  background: var(--surface-hover);
+  transform: translateY(-4px);
+}
+
+.service-number {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.service h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.work {
+  background: var(--bg);
+}
+
+.work-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 45px;
+  margin-bottom: 30px;
+}
+
+.category-button {
+  background: transparent;
+  color: #999;
+  border: 1px solid var(--border);
+  padding: 12px 17px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.category-button:hover,
+.category-button.active {
+  background: white;
+  color: black;
+  border-color: white;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.project-card {
+  min-height: 230px;
+  padding: 25px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .25s;
+}
+
+.project-card:hover {
+  border-color: #555;
+  background: var(--surface-hover);
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.project-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-block;
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 2px;
+  border: 1px solid #393939;
+  padding: 7px 10px;
+  width: fit-content;
+  margin-top: 18px;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 75px 20px;
+  text-align: center;
+  border: 1px dashed #353535;
+  background: #141414;
+}
+
+.empty-state h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact {
+  background: #151515;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.contact .section-description {
+  margin: 20px auto 30px;
+}
+
+footer {
+  padding: 35px 8%;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #777;
+  font-size: 11px;
+}
+
+.footer-brand {
+  color: #ddd;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.reveal {
+  animation: appear .8s ease both;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width: 800px) {
+  header { padding: 0 6%; }
+  .menu-toggle { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 81px;
+    left: 0;
+    right: 0;
+    padding: 25px 6%;
+    background: #141414;
+    border-bottom: 1px solid var(--border);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+  nav.open { display: flex; }
+  .section { padding: 80px 6%; }
+  .about-grid { grid-template-columns: 1fr; gap: 35px; }
+  .services { grid-template-columns: repeat(2, 1fr); }
+  .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 520px) {
+  .services, .portfolio-grid { grid-template-columns: 1fr; }
+  .hero { min-height: 620px; }
+  footer { flex-direction: column; text-align: center; }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="brand">REDACTED STUDIOS</div>
-    <nav>
-      <a href="#">HOME</a>
-      <a href="#work">WORK</a>
-      <a href="#about">ABOUT</a>
-    </nav>
-  </header>
+<header>
+  <a class="brand" href="#home">REDACTED STUDIOS</a>
 
-  <main>
-    <div>
-      <h1>REDACTED</h1>
-      <div class="subtitle">STUDIOS</div>
-      <p class="description">
-        CREATING EXPERIENCES BEYOND EXPECTATION.
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+  <nav id="navigation">
+    <a href="#home" class="active">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#work">WORK</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="hero-content reveal">
+    <div class="eyebrow">INDEPENDENT GAME DEVELOPMENT STUDIO</div>
+    <h1>REDACTED</h1>
+    <div class="hero-subtitle">STUDIOS</div>
+    <p class="hero-description">
+      We create digital experiences through thoughtful design,
+      technical development and creative execution.
+    </p>
+    <a href="#work" class="button">EXPLORE OUR WORK</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="section-label">01 / ABOUT US</div>
+  <h2 class="section-title">More than just<br>game development.</h2>
+
+  <p class="section-description">
+    REDACTED STUDIOS is an independent creative game development
+    studio focused on building engaging experiences on Roblox.
+    We bring together creativity, technical skill and attention
+    to detail to turn ideas into reality.
+  </p>
+
+  <div class="about-grid">
+    <div class="about-block">
+      <h3>Who We Are</h3>
+      <p>
+        We are a development-focused studio with an interest in
+        creating high-quality games and digital experiences.
+        Our goal is to build projects that feel polished,
+        intentional and memorable.
       </p>
     </div>
-  </main>
+
+    <div class="about-block">
+      <h3>What We Do</h3>
+      <p>
+        From initial concepts to finished experiences, we work
+        across multiple areas of game development. We value
+        strong collaboration, good design and reliable execution.
+      </p>
+    </div>
+  </div>
+
+  <div class="section-label" style="margin-top:65px;">OUR SERVICES</div>
+
+  <div class="services">
+    <div class="service">
+      <div class="service-number">01 / DESIGN</div>
+      <h3>GUI Design</h3>
+      <p>Clean, intuitive and visually consistent user interfaces.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">02 / DEVELOPMENT</div>
+      <h3>Scripting</h3>
+      <p>Gameplay systems, mechanics and technical development.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">03 / ASSETS</div>
+      <h3>3D Modeling</h3>
+      <p>Custom assets and models designed for game environments.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">04 / ENVIRONMENTS</div>
+      <h3>Building</h3>
+      <p>Detailed environments, maps and immersive worlds.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">05 / PRODUCTION</div>
+      <h3>Game Development</h3>
+      <p>Bringing different disciplines together into complete experiences.</p>
+    </div>
+
+    <div class="service">
+      <div class="service-number">06 / CREATIVE</div>
+      <h3>Other Services</h3>
+      <p>Additional creative and development work depending on project needs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section work" id="work">
+  <div class="work-heading">
+    <div>
+      <div class="section-label">02 / SELECTED PROJECTS</div>
+      <h2 class="section-title">Our Work.</h2>
+      <p class="section-description">
+        Explore our work by discipline. More projects will be added
+        as our portfolio grows.
+      </p>
+    </div>
+  </div>
+
+  <div class="categories" id="categories">
+    <button class="category-button active" data-category="All">ALL</button>
+    <button class="category-button" data-category="GUI Design">GUI DESIGN</button>
+    <button class="category-button" data-category="Scripting">SCRIPTING</button>
+    <button class="category-button" data-category="3D Modeling">3D MODELING</button>
+    <button class="category-button" data-category="Building">BUILDING</button>
+    <button class="category-button" data-category="Game Development">GAME DEVELOPMENT</button>
+    <button class="category-button" data-category="Other">OTHER</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid"></div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-label">03 / GET IN TOUCH</div>
+  <h2 class="section-title">Have a project<br>in mind?</h2>
+  <p class="section-description">
+    Interested in working with REDACTED STUDIOS?
+    We would like to hear about your project.
+  </p>
+  <span class="status">CONTACT DETAILS COMING SOON</span>
+</section>
+
+<footer>
+  <div class="footer-brand">REDACTED STUDIOS</div>
+  <div>© 2026 REDACTED STUDIOS. ALL RIGHTS RESERVED.</div>
+</footer>
+
+<script>
+/*
+  PORTFOLIO MANAGEMENT
+
+  To add a project later, copy this example into the projects array:
+
+  {
+    title: "Your Project",
+    category: "GUI Design",
+    description: "A short description of the work.",
+    status: "COMPLETED"
+  }
+
+  Available categories:
+  GUI Design, Scripting, 3D Modeling, Building,
+  Game Development, Other
+*/
+
+const projects = [
+  // ADD YOUR FUTURE PROJECTS HERE
+];
+
+const categories = document.querySelectorAll(".category-button");
+const portfolioGrid = document.getElementById("portfolioGrid");
+
+function displayProjects(category = "All") {
+  portfolioGrid.innerHTML = "";
+
+  const filtered = category === "All"
+    ? projects
+    : projects.filter(project => project.category === category);
+
+  if (filtered.length === 0) {
+    portfolioGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>Work in Progress.</h3>
+        <p>
+          We are currently preparing this part of our portfolio.
+          Check back soon for updates.
+        </p>
+        <span class="status">COMING SOON</span>
+      </div>
+    `;
+    return;
+  }
+
+  filtered.forEach(project => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const top = document.createElement("div");
+    top.className = "project-top";
+    top.textContent = project.category;
+
+    const content = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+    description.textContent = project.description;
+
+    const status = document.createElement("span");
+    status.className = "status";
+    status.textContent = project.status || "COMPLETED";
+
+    content.append(title, description, status);
+    card.append(top, content);
+    portfolioGrid.appendChild(card);
+  });
+}
+
+categories.forEach(button => {
+  button.addEventListener("click", () => {
+    categories.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    displayProjects(button.dataset.category);
+  });
+});
+
+displayProjects();
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+menuToggle.addEventListener("click", () => {
+  navigation.classList.toggle("open");
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navigation.classList.remove("open");
+  });
+});
+
+/* ACTIVE NAVIGATION */
+
+const sections = document.querySelectorAll("section[id]");
+const navLinks = document.querySelectorAll("nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "home";
+
+  sections.forEach(section => {
+    if (window.scrollY >= section.offsetTop - 150) {
+      current = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.getAttribute("href") === "#" + current
+    );
+  });
+});
+</script>
 
 </body>
 </html>
